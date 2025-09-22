@@ -1,0 +1,76 @@
+*{
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+    font-family: "Poppins",sans-serif;
+}
+body{
+   max-height: 10vh;
+    width: 100%;
+    background-color: #eeeceb;
+   
+}
+footer{
+    position: fixed;
+    /* background-color: #14bb5c; */
+    bottom: 0;
+    width: 100%;
+    /* display: flex; */
+    /* justify-content: ; */
+   padding-left: 200px;
+
+
+}
+footer .content{
+   
+   background-color: black;
+   /* padding-left: 50px; */
+
+   /* max-width: 1250px; */
+   margin: auto;
+   padding: 30px 40px 40px 40px;
+}
+footer .content .top{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+
+}
+.content .top .logo-details{
+    color: #fff;
+    font-size: 30px;
+
+}
+.content .top .media-icons{
+    display: flex;
+}
+.content .top .media-icons a{
+    height: 40px;
+    width: 40px;
+    justify-content: right;
+    background-color: #fff;
+    margin: 0px 8px;
+    border-radius: 30%;
+    text-align: center;
+    line-height: 40px;
+    font-size: 17px;
+    text-decoration: none;
+
+
+}
+.top .media-icons a:nth-child(1):hover{
+    background-color: #4267B2;
+}
+.top .media-icons a:nth-child(2):hover{
+    background-color: #4267B2;
+}
+.top .media-icons a:nth-child(3):hover{
+    background-color: #4267B2;
+}
+.top .media-icons a:nth-child(4):hover{
+    background-color: #4267B2;
+}
+.top .media-icons a:nth-child(5):hover{
+    background-color: #4267B2;
+}

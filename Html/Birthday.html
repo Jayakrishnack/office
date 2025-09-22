@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Employee Birthdays - Kenai</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f8f9fa;
+      margin: 0;
+      padding: 0;
+    }
+    h1 {
+      text-align: center;
+      padding: 20px;
+      color: #2c3e50;
+    }
+    .filter {
+      max-width: 600px;
+      margin: 0 auto 20px auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+    label {
+      font-weight: 600;
+      color: #333;
+    }
+    select, .btn {
+      padding: 8px 12px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    .btn {
+      background-color: #3498db;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .btn:hover {
+      background-color: #2980b9;
+    }
+    .delete-btn {
+      background-color: #e74c3c;
+    }
+    .delete-btn:hover {
+      background-color: #c0392b;
+    }
+    .add-btn {
+      display: block;
+      margin: 20px auto;
+      background-color: #2ecc71;
+    }
+    .add-btn:hover {
+      background-color: #27ae60;
+    }
+    .birthday-list {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 10px;
+    }
+    .employee-card {
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      background-color: #fff;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 260px;
+    }
+    .employee-info {
+      color: #34495e;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+    .button-group {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    #noResults {
+      text-align: center;
+      color: #e74c3c;
+      font-size: 18px;
+      margin-top: 20px;
+    }
+    @media (max-width: 600px) {
+      .employee-card {
+        width: 90%;
+      }
+      .filter {
+        flex-direction: column;
+      }
+      .button-group {
+        flex-direction: column;
+        gap: 5px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<h1>🎂 Employee Birthdays - Kenai</h1>
+
+<div class="filter">
+  <label for="month">Select Month:</label>
+  <select id="month">
+    <option value="">-- Select Month --</option>
+    <option value="1">January</option>
+    <option value="2">February</option>
+    <option value="3">March</option>
+    <option value="4">April</option>
+    <option value="5">May</option>
+    <option value="6">June</option>
+    <option value="7">July</option>
+    <option value="8">August</option>
+    <option value="9">September</option>
+    <option value="10">October</option>
+    <option value="11">November</option>
+    <option value="12">December</option>
+  </select>
+  <button class="btn" onclick="searchBirthdays()">Search</button>
+  <button class="btn" onclick="viewAll()">View All</button>
+</div>
+
+<div class="birthday-list" id="birthdayList"></div>
+<p id="noResults" style="display:none;">❌ No birthdays this month.</p>
+<button class="btn add-btn" onclick="window.location.href='addBirthdays.html'">➕ Add Employee Birthday</button>
+
+<script>
+  // Static employees
+  let staticEmployees = [
+    { name: "Rahul", day: 15, month: 1 },
+    { name: "Leela Krishna", day: 28, month: 2 },
+    { name: "Priya", day: 9, month: 3 },
+    { name: "Aravind", day: 20, month: 4 },
+    { name: "Naveen", day: 15, month: 5 },
+    { name: "Chaitanya", day: 5, month: 6 },
+    { name: "Kalyani", day: 31, month: 7 }
+  ];
+
+  function getAllEmployees() {
+    const stored = JSON.parse(localStorage.getItem('employeeBirthdays')) || [];
+    return [...staticEmployees, ...stored];
+  }
+
+  function renderEmployees(employees) {
+    const container = document.getElementById("birthdayList");
+    container.innerHTML = '';
+
+    employees.forEach(emp => {
+      const card = document.createElement("div");
+      card.className = "employee-card";
+
+      const info = document.createElement("div");
+      info.className = "employee-info";
+      info.innerHTML = `<strong>Name:</strong> ${emp.name}<br><strong>Birthday:</strong> ${getMonthName(emp.month)} ${emp.day}`;
+
+      const buttonGroup = document.createElement("div");
+      buttonGroup.className = "button-group";
+
+      const viewBtn = document.createElement("button");
+      viewBtn.className = "btn";
+      viewBtn.innerText = "View";
+
+      const deleteBtn = document.createElement("button");
+      deleteBtn.className = "btn delete-btn";
+      deleteBtn.innerText = "Delete";
+      deleteBtn.onclick = () => deleteEmployee(emp.name, emp.day, emp.month);
+
+      buttonGroup.appendChild(viewBtn);
+      buttonGroup.appendChild(deleteBtn);
+
+      card.appendChild(info);
+      card.appendChild(buttonGroup);
+      container.appendChild(card);
+    });
+  }
+
+  function deleteEmployee(name, day, month) {
+    // Delete from static
+    staticEmployees = staticEmployees.filter(emp =>
+      !(emp.name === name && emp.day === day && emp.month === month)
+    );
+
+    // Delete from localStorage
+    let stored = JSON.parse(localStorage.getItem('employeeBirthdays')) || [];
+    stored = stored.filter(emp =>
+      !(emp.name === name && emp.day === day && emp.month === month)
+    );
+    localStorage.setItem('employeeBirthdays', JSON.stringify(stored));
+
+    viewAll(); // refresh list
+  }
+
+  function searchBirthdays() {
+    const selectedMonth = document.getElementById('month').value;
+    const allEmployees = getAllEmployees();
+    const filtered = allEmployees.filter(emp => emp.month === Number(selectedMonth));
+    renderEmployees(filtered);
+    document.getElementById('noResults').style.display = filtered.length ? 'none' : 'block';
+  }
+
+  function viewAll() {
+    renderEmployees(getAllEmployees());
+    document.getElementById('noResults').style.display = 'none';
+  }
+
+  function saveTodaysBirthdays() {
+    const today = new Date();
+    const month = today.getMonth() + 1;
+    const date = today.getDate();
+    const all = getAllEmployees();
+    const todays = all.filter(emp => emp.month === month && emp.day === date);
+    localStorage.setItem("todaysBirthdays", JSON.stringify(todays));
+  }
+
+  function getMonthName(monthNum) {
+    const date = new Date();
+    date.setMonth(monthNum - 1);
+    return date.toLocaleString('default', { month: 'long' });
+  }
+
+  window.onload = () => {
+    viewAll();
+    saveTodaysBirthdays();
+  };
+</script>
+</body>
+</html>

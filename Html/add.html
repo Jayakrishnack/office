@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kenai Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="../Css/addcss.css" />
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>Kenai</h2>
+    <a href="#" onclick="loadPage('Birthdays.html')"><i class="fa-solid fa-cake-candles"></i> Birthdays</a>
+    <a href="#"><i class="fa-solid fa-heart"></i> Anniversary</a>
+    <a href="#"><i class="fa-solid fa-calendar-days"></i> Events</a>
+    <a href="#"><i class="fa-solid fa-image"></i> Photos</a>
+  </div>
+
+  <!-- Main Layout -->
+  <div class="main">
+    <header>
+      <h1>Kenai Company Dashboard</h1>
+      <div class="right">
+        <a href="#">Home</a>
+        <a href="#">Contact</a>
+      </div>
+    </header>
+
+    <!-- Dynamic Content Area -->
+    <iframe id="contentFrame" class="iframe-content" src="" frameborder="0"></iframe>
+
+    <footer>
+      <p>&copy; 2025 Kenai, Bangalore</p>
+      <div class="footer-right">
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function loadPage(page) {
+      document.getElementById('contentFrame').src = page;
+    }
+  </script>
+</body>
+</html>

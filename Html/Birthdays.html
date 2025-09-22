@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Employee Birthdays - Kenai</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f4f4f4;
+      padding: 20px;
+      color: #333;
+    }
+
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+    }
+
+    .filter {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .filter select,
+    .filter button {
+      padding: 10px;
+      margin: 5px;
+      font-size: 16px;
+    }
+
+    .birthday-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .employee-card {
+      background: #fff;
+      padding: 15px 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-width: 220px;
+    }
+
+    .employee-info {
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    .btn {
+      background: #2980b9;
+      color: #fff;
+      border: none;
+      padding: 6px 10px;
+      margin-right: 6px;
+      cursor: pointer;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    .btn:hover {
+      background: #1c6ea4;
+    }
+
+    .delete-btn {
+      background-color: #e74c3c;
+    }
+
+    .add-btn {
+      display: block;
+      margin: 30px auto 10px;
+      background: #27ae60;
+    }
+
+    #noResults {
+      text-align: center;
+      font-style: italic;
+      color: #999;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎂 Employee Birthdays - Kenai</h1>
+
+  <div class="filter">
+    <label for="month">Select Month:</label>
+    <select id="month">
+      <option value="">-- Select Month --</option>
+      <option value="1">January</option>
+      <option value="2">February</option>
+      <option value="3">March</option>
+      <option value="4">April</option>
+      <option value="5">May</option>
+      <option value="6">June</option>
+      <option value="7">July</option>
+      <option value="8">August</option>
+      <option value="9">September</option>
+      <option value="10">October</option>
+      <option value="11">November</option>
+      <option value="12">December</option>
+    </select>
+    <button class="btn" onclick="searchBirthdays()">Search</button>
+    <button class="btn" onclick="viewAll()">View All</button>
+  </div>
+
+  <div class="birthday-list" id="birthdayList"></div>
+  <p id="noResults" style="display: none;">❌ No birthdays this month.</p>
+
+  <button class="btn add-btn" onclick="window.location.href='addBirthdays.html'">➕ Add Employee Birthday</button>
+
+  <script>
+    const birthdayList = document.getElementById('birthdayList');
+
+    const staticBirthdays = [
+      { name: "Rahul", date: "January 15", month: 1 },
+      { name: "Priya", date: "March 9", month: 3 },
+      { name: "Meena", date: "July 30", month: 7 },
+      { name: "Arjun", date: "November 3", month: 11 }
+    ];
+
+    function getLocalBirthdays() {
+      return JSON.parse(localStorage.getItem("employeeBirthdays") || "[]");
+    }
+
+    function getAllEmployees() {
+      return [...staticBirthdays, ...getLocalBirthdays()];
+    }
+
+    function renderEmployees(employees) {
+      birthdayList.innerHTML = "";
+
+      employees.forEach((emp) => {
+        const card = document.createElement("div");
+        card.className = "employee-card";
+        card.setAttribute("data-month", emp.month);
+
+        card.innerHTML = `
+          <div class="employee-info">
+            <strong>Name:</strong> ${emp.name}<br>
+            <strong>Birthday:</strong> ${emp.date}
+          </div>
+          <div>
+            <button class="btn">View</button>
+            ${
+              isLocalEmployee(emp)
+                ? `<button class="btn delete-btn" onclick="deleteBirthday('${emp.name}', ${emp.month}, '${emp.date}')">Delete</button>`
+                : ""
+            }
+          </div>
+        `;
+        birthdayList.appendChild(card);
+      });
+    }
+
+    function isLocalEmployee(emp) {
+      return getLocalBirthdays().some(
+        (e) => e.name === emp.name && e.date === emp.date && e.month === emp.month
+      );
+    }
+
+    function searchBirthdays() {
+      const selectedMonth = document.getElementById('month').value;
+      const allEmployees = getAllEmployees();
+      const filtered = allEmployees.filter(emp => emp.month === Number(selectedMonth));
+      renderEmployees(filtered);
+      document.getElementById('noResults').style.display = filtered.length ? 'none' : 'block';
+    }
+
+    function viewAll() {
+      renderEmployees(getAllEmployees());
+      document.getElementById('noResults').style.display = 'none';
+    }
+
+    function deleteBirthday(name, month, date) {
+      const updated = getLocalBirthdays().filter(emp => {
+        return !(emp.name === name && emp.month === month && emp.date === date);
+      });
+      localStorage.setItem("employeeBirthdays", JSON.stringify(updated));
+      viewAll(); // Refresh the list
+    }
+
+    // Load on page load
+    viewAll();
+  </script>
+</body>
+</html>

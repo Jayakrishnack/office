@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add Employee Birthday</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f1f1f1;
+      padding: 30px;
+    }
+
+    h2 {
+      color: #333;
+    }
+
+    form {
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 400px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    input, button {
+      display: block;
+      width: 100%;
+      margin-bottom: 15px;
+      padding: 10px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+
+    button {
+      background-color: #14bb5c;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #119e4e;
+    }
+
+    .back-btn {
+      background-color: #777;
+      margin-top: 10px;
+    }
+
+    .back-btn:hover {
+      background-color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>➕ Add Employee Birthday</h2>
+
+  <form id="birthdayForm">
+    <label for="empName">Employee Name:</label>
+    <input type="text" id="empName" required placeholder="Enter employee name" />
+
+    <label for="empDate">Birthday Date:</label>
+    <input type="date" id="empDate" required />
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <button class="back-btn" onclick="goBack()">⬅ Back</button>
+
+  <script>
+    document.getElementById('birthdayForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+  
+      const name = document.getElementById("empName").value.trim();
+      const date = document.getElementById("empDate").value;
+  
+      if (!name || !date) {
+        alert("Please fill out both fields.");
+        return;
+      }
+  
+      const parsedDate = new Date(date);
+      const day = parsedDate.getDate();
+      const month = parsedDate.getMonth() + 1;
+  
+      const employees = JSON.parse(localStorage.getItem("employeeBirthdays")) || [];
+      employees.push({ name, day, month });
+      localStorage.setItem("employeeBirthdays", JSON.stringify(employees));
+  
+      alert("🎉 Employee birthday added successfully!");
+      window.location.href = "Birthday.html";
+    });
+  
+    function goBack() {
+      window.location.href = "Birthday.html";
+    }
+  </script>
+  
+</body>
+</html>

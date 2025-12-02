@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kenai Dashboard</title>
+  <link rel="stylesheet" href="../Css/newcss.css">
+  <script>
+    function loadPage(page) {
+      document.getElementById("main-content").src = page;
+    }
+  </script>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>Kenai</h2>
+    <a href="#" onclick="loadPage('../Html/dashboard.html')"><i class="fa fa-clock"></i> Dashboard</a>
+    <a href="#" onclick="loadPage('../Html/birthdays.html')"><i class="fa fa-birthday-cake"></i> Birthdays</a>
+    <a href="#" onclick="loadPage('../Html/anniversary.html')"><i class="fa fa-heart"></i> Anniversary</a>
+    <a href="#" onclick="loadPage('../Html/events.html')"><i class="fa fa-calendar"></i> Events</a>
+    <a href="#" onclick="loadPage('../Html/photos.html')"><i class="fa fa-image"></i> Photos</a>
+    <a href="#" onclick="loadPage('../Html/bazaar.html')"><i class="fa fa-store"></i> Bazaar</a>
+    <a href="#" onclick="loadPage('../Html/contact.html')"><i class="fa fa-phone"></i> Contact</a>
+    <a href="#" onclick="loadPage('../Html/about.html')"><i class="fa fa-user"></i> About</a>
+  </div>
+
+  <div class="main">
+    <header>
+      <div class="left">Kenai</div>
+      <div class="right">
+        <a href="newGpt.html">Home</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+        <a href="#">Login</a>
+      </div>
+    </header>
+
+    <iframe id="main-content" src="../Html/dashboard.html" class="iframe-content"></iframe>
+
+    <footer>
+      <div class="footer-left">
+        <p>&copy; 2025 Kenai</p>
+      </div>
+      <div class="footer-right">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-x-twitter"></i></a>
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

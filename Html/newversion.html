@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kenai Event Manager</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="../Css/newversioncss.css" />
+  <script>
+    function loadPage(page) {
+      // Hide welcome, show iframe
+      document.getElementById("welcome-content").style.display = "none";
+      const iframe = document.getElementById("main-content");
+      iframe.style.display = "block";
+      iframe.src = page;
+    }
+  
+    function goHome() {
+      // Show welcome, hide iframe
+      document.getElementById("welcome-content").style.display = "block";
+      const iframe = document.getElementById("main-content");
+      iframe.style.display = "none";
+      iframe.src = "";
+    }
+  
+    window.onload = () => {
+      // Initial load state: show welcome
+      document.getElementById("welcome-content").style.display = "block";
+      document.getElementById("main-content").style.display = "none";
+    };
+    
+  </script>
+  
+  
+</head>
+<body>
+  <input type="checkbox" id="check" />
+
+  <!-- Sidebar -->
+  <div class="sidebar-menu">
+    <div class="logo">
+      <a href="#">Kenai</a>
+      <div class="btn_two">
+        <label for="check"><i class="fa-solid fa-xmark"></i></label>
+      </div>
+    </div>
+    <div class="menu">
+      <ul>
+        <li><a href="#" onclick="loadPage('../Html/Dashbord.html')"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+
+        <li><a href="#" onclick="loadPage('../Html/Birthday.html')"><i class="fa fa-birthday-cake"></i> Birthdays</a></li>
+        <li><a href="#" onclick="loadPage('../Html/Anniversary.html')"><i class="fa-solid fa-heart"></i> Anniversary</a></li>
+
+        <li><a href="#" onclick="loadPage('../Html/Events.html')"><i class="fa-solid fa-calendar-days"></i> Events</a></li>
+
+        <li><a href="#" onclick="loadPage('../Html/Photos.html')"><i class="fa-solid fa-image"></i> Photos</a></li>
+
+        <li><a href="#" onclick="loadPage('../Html/Bazaar.html')"><i class="fa-solid fa-store"></i> Bazaar</a></li>
+
+        <li><a href="#" onclick="loadPage('contact.html')"><i class="fa-solid fa-phone"></i> Contact</a></li>
+
+        <li><a href="#" onclick="loadPage('../Html/About.html')"><i class="fa-solid fa-user"></i> About</a></li>
+
+      </ul>
+    </div>
+    <div class="social-media">
+      <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+      <a href="https://www.kenai-us.com/" target="_blank"><i class="fa-solid fa-globe"></i></a>
+      <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+    </div>
+  </div>
+
+  <!-- Main Box -->
+  <div class="main-box">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <div class="btn_one">
+          <label for="check"><i class="fa-solid fa-bars"></i></label>
+        </div>
+        <div class="header-logo">
+          <img src="../Images/IMG_20250717_151944.jpg" alt="kenai-logo" class="klogo">
+          <!-- <i class="fa-brands fa-slack"></i> -->
+          <span class="logo-name">Kenai</span>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#" onclick="goHome()">Home</a> <!-- UPDATED -->
+        <a href="About.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="Login.html" target="_blank">Login</a>
+      </nav>
+      
+    </header>
+
+    <div id="welcome-content" class="welcome-section">
+      <div class="welcome-overlay">
+        <div class="welcome-text">
+          <h1>Welcome to Kenai</h1>
+          <p>Your one-stop hub for Birthdays, Anniversaries, Events & more!</p>
+          <button onclick="loadPage('../Html/Dashbord.html')">Go to Dashboard</button>
+        </div>
+      </div>
+    </div>
+    
+      
+        <iframe id="main-content" src="" frameborder="0" style="width:100%; height:600px; display: none;"></iframe>
+      </div>
+      
+  
+
+    <!-- Footer -->
+    <footer>
+      <div class="content">
+        <div class="top">
+          <div class="logo-details">
+            <i class="fa-brands fa-slack"></i>
+            <span class="logo-name">Kenai</span>
+          </div>
+          <div class="media-icons">
+            <a href="https://www.facebook.com/kenaiusa/" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+            <a href="https://x.com/i/flow/login" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://in.linkedin.com/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="https://www.instagram.com/accounts/login/?hl=en" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.youtube.com/account" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

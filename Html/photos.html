@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kenai - Add & Delete Photos</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #fef9f9, #f3f8ff);
+      padding: 40px 20px;
+      color: #333;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 2.2rem;
+      color: #3c3c3c;
+      margin-bottom: 30px;
+    }
+
+    .upload-box {
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      padding: 30px;
+      max-width: 500px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .upload-box input[type="file"] {
+      border: 2px dashed #a3bffa;
+      padding: 10px;
+      width: 100%;
+      border-radius: 10px;
+      background: #f0f4ff;
+      cursor: pointer;
+    }
+
+    .upload-box button {
+      background-color: #5d8efb;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .upload-box button:hover {
+      background-color: #3d6fe4;
+    }
+
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+      margin-top: 40px;
+    }
+
+    .photo-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-color: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      padding: 15px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .photo-card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .photo-card img {
+      width: 250px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .delete-btn {
+      background-color: #ff4c4c;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      font-size: 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .delete-btn:hover {
+      background-color: #d63838;
+    }
+
+    @media (max-width: 600px) {
+      .photo-card img {
+        width: 90vw;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Upload & Manage Photos</h2>
+
+  <div class="upload-box">
+    <input type="file" accept="image/*" id="photoInput">
+    <button onclick="addPhoto()">Add Photo</button>
+  </div>
+
+  <div class="gallery" id="photoGallery"></div>
+
+  <script>
+    function addPhoto() {
+      const input = document.getElementById('photoInput');
+      const file = input.files[0];
+
+      if (!file) {
+        alert("Please select an image first.");
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const gallery = document.getElementById('photoGallery');
+
+        const photoCard = document.createElement('div');
+        photoCard.className = 'photo-card';
+
+        const img = document.createElement('img');
+        img.src = e.target.result;
+
+        const deleteBtn = document.createElement('button');
+        deleteBtn.className = 'delete-btn';
+        deleteBtn.textContent = 'Delete';
+        deleteBtn.onclick = () => photoCard.remove();
+
+        photoCard.appendChild(img);
+        photoCard.appendChild(deleteBtn);
+        gallery.appendChild(photoCard);
+
+        input.value = '';
+      };
+
+      reader.readAsDataURL(file);
+    }
+  </script>
+
+</body>
+</html>

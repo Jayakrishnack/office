@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Footer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: #eeeceb;
+            padding-bottom: 100px; /* To avoid content hidden under fixed footer */
+        }
+
+        footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background-color: black;
+            z-index: 1000;
+            
+        }
+
+        footer .content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .logo-details {
+            color: #fff;
+            font-size: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .media-icons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .media-icons a {
+            height: 40px;
+            width: 40px;
+            background-color: #fff;
+            border-radius: 30%;
+            text-align: center;
+            line-height: 40px;
+            font-size: 17px;
+            text-decoration: none;
+            color: black;
+            transition: 0.3s ease;
+        }
+
+        .media-icons a:hover {
+            background-color: #4267B2;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Your main content here -->
+    <div style="padding: 40px;">
+        <h2>Page Content Here</h2>
+        <p>This is a demo page with a fixed footer. Scroll down to test spacing.</p>
+    </div>
+
+    <footer>
+        <div class="content">
+            <div class="logo-details">
+                <i class="fa-brands fa-slack"></i>
+                <span class="logo-name">Kenai</span>
+            </div>
+            <div class="media-icons">
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

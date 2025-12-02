@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bazaar - Kenai</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to bottom right, #e0f7fa, #fffde7);
+      margin: 0;
+      padding: 20px;
+      color: #333;
+    }
+
+    h2 {
+      text-align: center;
+      color: #2c3e50;
+      font-size: 2rem;
+      margin-bottom: 30px;
+    }
+
+    .form-container {
+      background: #ffffff;
+      padding: 25px;
+      max-width: 600px;
+      margin: auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    input[type="text"], textarea, input[type="file"] {
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+
+    label {
+      margin-top: 15px;
+      display: block;
+      color: #37474f;
+      font-weight: 600;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 20px;
+      background: #00bfa5;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #008e76;
+    }
+
+    .item-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 40px;
+    }
+
+    .item {
+      background: #ffffff;
+      border: 1px solid #e0e0e0;
+      border-radius: 10px;
+      width: 260px;
+      padding: 15px;
+      position: relative;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      transition: transform 0.2s;
+    }
+
+    .item:hover {
+      transform: translateY(-5px);
+    }
+
+    .item img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    .item h3 {
+      margin: 10px 0 5px 0;
+      color: #2e7d32;
+    }
+
+    .item p {
+      margin: 0 0 8px 0;
+      color: #555;
+    }
+
+    .delete-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #f44336;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .internet-tag {
+      display: inline-block;
+      margin-top: 5px;
+      background: #b2ebf2;
+      color: #00796b;
+      padding: 4px 10px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <h2>Kenai Employee Bazaar</h2>
+
+  <div class="form-container">
+    <label for="item-title">Item Title</label>
+    <input type="text" id="item-title" placeholder="e.g., Office Chair" />
+
+    <label for="item-desc">Description</label>
+    <textarea id="item-desc" rows="3" placeholder="Brief item details..."></textarea>
+
+    <label><input type="checkbox" id="internet-provided" /> Internet Provided</label>
+
+    <label for="item-photo">Upload Photo</label>
+    <input type="file" id="item-photo" accept="image/*" />
+
+    <button onclick="addItem()">Add Item</button>
+  </div>
+
+  <div class="item-list" id="item-list"></div>
+
+  <script>
+    function addItem() {
+      const title = document.getElementById("item-title").value.trim();
+      const desc = document.getElementById("item-desc").value.trim();
+      const photoInput = document.getElementById("item-photo");
+      const internet = document.getElementById("internet-provided").checked;
+
+      if (!title || !desc || !photoInput.files[0]) {
+        alert("Please fill all fields and upload a photo.");
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const item = document.createElement("div");
+        item.className = "item";
+        item.innerHTML = `
+          <button class="delete-btn" onclick="this.parentElement.remove()">×</button>
+          <img src="${e.target.result}" alt="Item Photo" />
+          <h3>${title}</h3>
+          <p>${desc}</p>
+          ${internet ? `<span class="internet-tag">Internet Provided</span>` : ""}
+        `;
+        document.getElementById("item-list").appendChild(item);
+
+        document.getElementById("item-title").value = "";
+        document.getElementById("item-desc").value = "";
+        document.getElementById("item-photo").value = "";
+        document.getElementById("internet-provided").checked = false;
+      };
+      reader.readAsDataURL(photoInput.files[0]);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Employee Anniversary - Kenai Bengaluru</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-color: #f9f9f9;
+    }
+
+    h2 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 30px;
+    }
+
+    .add-form {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .add-form input {
+      padding: 8px;
+      margin-right: 10px;
+      font-size: 14px;
+    }
+
+    .add-form button {
+      padding: 8px 16px;
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .add-form button:hover {
+      background-color: #0056b3;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: white;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 12px;
+      border: 1px solid #ddd;
+      text-align: left;
+    }
+
+    th {
+      background-color: #007BFF;
+      color: white;
+    }
+
+    .delete-btn {
+      color: red;
+      cursor: pointer;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Kenai Bengaluru - Employee Anniversaries</h2>
+
+  <div class="add-form">
+    <input type="text" id="empName" placeholder="Employee Name" />
+    <input type="date" id="annivDate" />
+    <button onclick="addEmployee()">Add Employee</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Employee Name</th>
+        <th>Anniversary Date</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="employeeBody"></tbody>
+  </table>
+
+  <script>
+    const staticEmployees = [
+      { name: "Ravi Kumar", date: "2018-04-25" },
+      { name: "Divya Sharma", date: "2019-07-12" },
+      { name: "Nikhil Jain", date: "2020-11-20" }
+    ];
+
+    function formatDate(dateStr) {
+      const options = { year: 'numeric', month: 'long', day: 'numeric' };
+      return new Date(dateStr).toLocaleDateString(undefined, options);
+    }
+
+    function saveStaticAnniversaries() {
+      const stored = JSON.parse(localStorage.getItem("employeeAnniversaries")) || [];
+
+      staticEmployees.forEach(emp => {
+        const dateObj = new Date(emp.date);
+        const month = dateObj.getMonth() + 1;
+        const day = dateObj.getDate();
+
+        const exists = stored.some(e => e.name === emp.name && e.month === month && e.day === day);
+        if (!exists) {
+          stored.push({ name: emp.name, month, day });
+        }
+      });
+
+      localStorage.setItem("employeeAnniversaries", JSON.stringify(stored));
+    }
+
+    function loadEmployees() {
+      const saved = JSON.parse(localStorage.getItem("annivEmployees")) || [];
+      const deleted = JSON.parse(localStorage.getItem("deletedAnniv")) || [];
+
+      const all = [...staticEmployees, ...saved].filter(emp =>
+        !deleted.includes(emp.name + emp.date)
+      );
+
+      const tbody = document.getElementById("employeeBody");
+      tbody.innerHTML = "";
+
+      all.forEach(emp => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${emp.name}</td>
+          <td>${formatDate(emp.date)}</td>
+          <td><span class="delete-btn" onclick="deleteEmployee('${emp.name}', '${emp.date}')">🗑️</span></td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    function addEmployee() {
+  const name = document.getElementById("empName").value.trim();
+  const date = document.getElementById("annivDate").value;
+
+  if (!name || !date) {
+    alert("Please enter both name and date.");
+    return;
+  }
+
+  // Save for table
+  const newEmpTable = { name, date };
+  const empList = JSON.parse(localStorage.getItem("annivEmployees")) || [];
+
+  // Check for duplicates before adding
+  const alreadyExists = empList.some(emp => emp.name === name && emp.date === date);
+  if (!alreadyExists) {
+    empList.push(newEmpTable);
+    localStorage.setItem("annivEmployees", JSON.stringify(empList));
+  }
+
+  // Save for dashboard
+  const parsedDate = new Date(date);
+  const newEmpDash = {
+    name,
+    month: parsedDate.getMonth() + 1,
+    day: parsedDate.getDate()
+  };
+
+  const dashList = JSON.parse(localStorage.getItem("employeeAnniversaries")) || [];
+  const dashExists = dashList.some(emp =>
+    emp.name === newEmpDash.name &&
+    emp.month === newEmpDash.month &&
+    emp.day === newEmpDash.day
+  );
+
+  if (!dashExists) {
+    dashList.push(newEmpDash);
+    localStorage.setItem("employeeAnniversaries", JSON.stringify(dashList));
+  }
+
+  loadEmployees();
+  document.getElementById("empName").value = "";
+  document.getElementById("annivDate").value = "";
+}
+
+
+    function deleteEmployee(name, date) {
+      const delKey = name + date;
+      const deleted = JSON.parse(localStorage.getItem("deletedAnniv")) || [];
+      if (!deleted.includes(delKey)) {
+        deleted.push(delKey);
+        localStorage.setItem("deletedAnniv", JSON.stringify(deleted));
+      }
+
+      const saved = JSON.parse(localStorage.getItem("annivEmployees")) || [];
+      const updated = saved.filter(emp => emp.name !== name || emp.date !== date);
+      localStorage.setItem("annivEmployees", JSON.stringify(updated));
+
+      // Optionally remove from dashboard view as well
+      const dateObj = new Date(date);
+      const month = dateObj.getMonth() + 1;
+      const day = dateObj.getDate();
+
+      const dash = JSON.parse(localStorage.getItem("employeeAnniversaries")) || [];
+      const filtered = dash.filter(emp => emp.name !== name || emp.month !== month || emp.day !== day);
+      localStorage.setItem("employeeAnniversaries", JSON.stringify(filtered));
+
+      loadEmployees();
+    }
+
+    window.onload = () => {
+      saveStaticAnniversaries();
+      loadEmployees();
+    };
+  </script>
+
+</body>
+</html>

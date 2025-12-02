@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us - Kenai</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f8ff;
+      color: #333;
+    }
+
+    .contact-section {
+      padding: 50px 20px;
+      background: linear-gradient(to right, #e3f2fd, #fce4ec);
+    }
+
+    .contact-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .contact-container h2 {
+      font-size: 36px;
+      margin-bottom: 40px;
+      color: #004d99;
+    }
+
+    .contact-cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .contact-card {
+      background-color: white;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      padding: 30px 25px;
+      max-width: 400px;
+      flex: 1 1 300px;
+      transition: transform 0.3s ease;
+      text-align: left;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .contact-card h3 {
+      color: #c2185b;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    .contact-card p {
+      margin: 10px 0;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .contact-card .icon {
+      margin-right: 8px;
+      color: #4a148c;
+    }
+
+    .email {
+      margin-top: 40px;
+      font-size: 16px;
+      background: #e1f5fe;
+      display: inline-block;
+      padding: 15px 25px;
+      border-radius: 10px;
+      color: #0277bd;
+      font-weight: 600;
+      border: 1px solid #81d4fa;
+    }
+
+    .email i {
+      margin-right: 8px;
+    }
+
+    @media (max-width: 768px) {
+      .contact-container h2 {
+        font-size: 28px;
+      }
+
+      .contact-card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="contact-section">
+    <div class="contact-container">
+      <h2>Contact Us</h2>
+
+      <div class="contact-cards">
+        <div class="contact-card">
+          <h3>USA</h3>
+          <p><strong>Kenai Technologies Inc.</strong></p>
+          <p><i class="fas fa-map-marker-alt icon"></i>11785 Northfall Lane,<br>Suite #507,<br>Alpharetta, GA 30009 – USA.</p>
+          <p><i class="fas fa-phone icon"></i><strong>+1 770 623 8878</strong></p>
+        </div>
+
+        <div class="contact-card">
+          <h3>India</h3>
+          <p><strong>Kenai Technologies Private Limited</strong></p>
+          <p><i class="fas fa-map-marker-alt icon"></i>#237, 1st Floor, 4th Main Road,<br>Opps NCBS, Rajeev Gandhi Nagar,<br>2nd Stage, NTI Layout, Vidyaranyapura Post,<br>Bengaluru – 560097, Karnataka</p>
+          <p><i class="fas fa-phone icon"></i><strong>+91 9902062616</strong></p>
+        </div>
+      </div>
+
+      <div class="email">
+        <i class="fa-solid fa-envelope"></i> info@kenai-us.com
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

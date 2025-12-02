@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sidebar with Header</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="../Css/enc.css" />
+  <script>
+    function loadPage(page) {
+      document.getElementById("main-content").src = page;
+    }
+  </script>
+</head>
+<body>
+  <input type="checkbox" id="check" />
+
+  <!-- Sidebar -->
+  <div class="sidebar-menu">
+    <div class="logo">
+      <a href="#">Kenai</a>
+      <div class="btn_two">
+        <label for="check"><i class="fa-solid fa-xmark"></i></label>
+      </div>
+    </div>
+    <div class="menu">
+      <ul>
+        <li><a href="#"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+        <li><a href="#" onclick="loadPage('../Html/Birthdays.html')"><i class="fa fa-birthday-cake"></i> Birthdays</a></li>
+        <li><a href="#"><i class="fa-solid fa-heart"></i> Anniversary</a></li>
+        <li><a href="#"><i class="fa-solid fa-calendar-days"></i> Events</a></li>
+        <li><a href="#"><i class="fa-solid fa-image"></i> Photos</a></li>
+        <li><a href="#"><i class="fa-solid fa-store"></i> Bazaar</a></li>
+        <li><a href="#"><i class="fa-solid fa-phone"></i> Contact</a></li>
+        <li><a href="#"><i class="fa-solid fa-user"></i> About</a></li>
+      </ul>
+    </div>
+    <div class="social-media">
+      <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+      <a href="#"><i class="fa-solid fa-globe"></i></a>
+      <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+    </div>
+  </div>
+
+  <!-- Main Box -->
+  <div class="main-box">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <div class="btn_one">
+          <label for="check"><i class="fa-solid fa-bars"></i></label>
+        </div>
+        <div class="header-logo">
+          <i class="fa-brands fa-slack"></i>
+          <span class="logo-name">Kenai</span>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+        <a href="Login.html" target="_blank">Login</a>
+      </nav>
+    </header>
+
+    <!-- Page Content -->
+    <div class="page-content">
+      <h2>Welcome to the Page</h2>
+      <p>This is the main content area.</p>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="content">
+        <div class="top">
+          <div class="logo-details">
+            <i class="fa-brands fa-slack"></i>
+            <span class="logo-name">Kenai</span>
+          </div>
+          <div class="media-icons">
+            <a href="https://www.facebook.com/" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+            <a href="https://x.com/i/flow/login" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://in.linkedin.com/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="https://www.instagram.com/accounts/login/?hl=en" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.youtube.com/account" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

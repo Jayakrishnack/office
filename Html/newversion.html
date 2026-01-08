@@ -7,30 +7,113 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
   <link rel="stylesheet" href="../Css/newversioncss.css" />
   <script>
-    function loadPage(page) {
-      // Hide welcome, show iframe
-      document.getElementById("welcome-content").style.display = "none";
-      const iframe = document.getElementById("main-content");
-      iframe.style.display = "block";
-      iframe.src = page;
-    }
-  
-    function goHome() {
-      // Show welcome, hide iframe
-      document.getElementById("welcome-content").style.display = "block";
-      const iframe = document.getElementById("main-content");
-      iframe.style.display = "none";
-      iframe.src = "";
-    }
-  
-    window.onload = () => {
-      // Initial load state: show welcome
-      document.getElementById("welcome-content").style.display = "block";
-      document.getElementById("main-content").style.display = "none";
+  function loadPage(page) {
+  if (localStorage.getItem("isLoggedIn") !== "true") {
+    window.location.href = "Login.html";
+    return;
+  }
+  document.getElementById("welcome-content").style.display = "none";
+  const iframe = document.getElementById("main-content");
+  iframe.style.display = "block";
+  iframe.src = page;
+}
+
+function goHome() {
+  document.getElementById("welcome-content").style.display = "block";
+  const iframe = document.getElementById("main-content");
+  iframe.style.display = "none";
+  iframe.src = "";
+}
+
+window.onload = () => {
+  const userLink = document.getElementById("user-link");
+  const dropdown = document.getElementById("dropdown-menu");
+  const loginOptions = document.getElementById("login-options");
+  const userOptions = document.getElementById("user-options");
+  const logoutBtn = document.getElementById("logout-btn");
+
+  const isLoggedIn = localStorage.getItem("isLoggedIn");
+  const username = localStorage.getItem("loggedInUser");
+
+  dropdown.style.display = "none";
+
+  // Toggle dropdown
+  userLink.onclick = (e) => {
+    e.stopPropagation();
+    dropdown.style.display =
+      dropdown.style.display === "block" ? "none" : "block";
+  };
+
+  if (isLoggedIn === "true" && username) {
+    // ✅ AFTER LOGIN
+    userLink.textContent = `${username} ▼`;
+    loginOptions.style.display = "none";
+    userOptions.style.display = "block";
+
+    logoutBtn.onclick = () => {
+      localStorage.removeItem("isLoggedIn");
+      localStorage.removeItem("loggedInUser");
+      localStorage.removeItem("userRole");
+      window.location.href = "Login.html";
     };
+
+  } else {
+    // ✅ BEFORE LOGIN
+    userLink.textContent = "Login ▼";
+    loginOptions.style.display = "block";
+    userOptions.style.display = "none";
+  }
+
+  // Close dropdown on outside click
+  document.addEventListener("click", () => {
+    dropdown.style.display = "none";
+  });
+};
+
+
+
     
   </script>
-  
+ <style>
+  .user-dropdown {
+  position: relative;
+}
+
+.user-name {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 30px;
+  background: white;
+  border: 1px solid #ddd;
+  min-width: 150px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  z-index: 1000;
+}
+
+.dropdown-menu p {
+  margin: 10px;
+  font-size: 14px;
+  color: #555;
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 10px;
+  text-decoration: none;
+  color: #333;
+}
+
+.dropdown-menu a:hover {
+  background: #f0f0f0;
+}
+
+ </style> 
   
 </head>
 <body>
@@ -89,7 +172,26 @@
         <a href="#" onclick="goHome()">Home</a> <!-- UPDATED -->
         <a href="About.html">About</a>
         <a href="contact.html">Contact</a>
-        <a href="Login.html" target="_blank">Login</a>
+        <!-- <a href="#" id="user-link"></a> -->
+    <div class="user-dropdown">
+  <span id="user-link" class="user-name">Login ▼</span>
+
+  <div class="dropdown-menu" id="dropdown-menu">
+    <!-- BEFORE LOGIN -->
+    <div id="login-options">
+      <a href="Login.html?role=admin">Admin Login</a>
+      <a href="Login.html?role=user">User Login</a>
+    </div>
+
+    <!-- AFTER LOGIN -->
+  <div id="user-options">
+  <a href="#" id="logout-btn">Logout</a>
+</div>
+ 
+  </div>
+</div>
+
+
       </nav>
       
     </header>

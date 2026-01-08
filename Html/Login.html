@@ -7,20 +7,65 @@
   <link rel="stylesheet" href="../Css/Logincss.css"/>
 </head>
 <body>
+
   <div class="login-container">
-    <form class="login-form">
+    <form class="login-form" onsubmit="login(event)">
+
       <h2>Login</h2>
+
       <div class="input-group">
         <label for="username">Username</label>
         <input type="text" id="username" placeholder="Enter your username" required />
       </div>
+
       <div class="input-group">
         <label for="password">Password</label>
         <input type="password" id="password" placeholder="Enter your password" required />
       </div>
+
       <button type="submit">Login</button>
+
+      <!-- MESSAGE AREA -->
+      <p id="success-msg" style="color:green; margin-top:10px;"></p>
+      <p id="error-msg" style="color:red; margin-top:10px;"></p>
+
       <p class="signup">Don't have an account? <a href="#">Sign up</a></p>
     </form>
   </div>
+
+  <script>
+    // default credentials
+  const VALID_USERNAME = "admin";
+  const VALID_PASSWORD = "12345";
+
+  function login(event) {
+    event.preventDefault();
+
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+
+    // clear messages
+    document.getElementById("error-msg").innerText = "";
+    document.getElementById("success-msg").innerText = "";
+
+    if (username === VALID_USERNAME && password === VALID_PASSWORD) {
+      // ✅ Store ONLY login state & username
+      localStorage.setItem("isLoggedIn", "true");
+      localStorage.setItem("loggedInUser", username);
+
+      document.getElementById("success-msg").innerText =
+        "Login successful.";
+
+      setTimeout(() => {
+        window.location.href = "newversion.html";
+      }, 1200);
+
+    } else {
+      document.getElementById("error-msg").innerText =
+        "Invalid username or password";
+    }
+  }
+  </script>
+
 </body>
 </html>
